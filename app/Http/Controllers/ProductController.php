@@ -30,15 +30,15 @@ class ProductController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'name' => 'required|string|max:120',
-            'category' => 'required|string|max:60',
+            'name' => ['required', 'string', 'max:120', 'regex:/^[\x20-\x7E]+$/'],
+            'category' => ['required', 'string', 'max:60', 'regex:/^[\x20-\x7E]+$/'],
             'barcode' => 'nullable|string|max:80|unique:products,barcode',
             'price_per_kg' => 'required|numeric|min:0',
             'stock_kg' => 'required|numeric|min:0',
             'minimum_stock_kg' => 'required|numeric|min:0',
         ]);
         Product::create($data);
-        return redirect()->route('products.index')->with('success', 'تمت إضافة الصنف بنجاح');
+        return redirect()->route('products.index')->with('success', 'Product added successfully.');
     }
 
     /**
@@ -63,15 +63,15 @@ class ProductController extends Controller
     public function update(Request $request, Product $product)
     {
         $data = $request->validate([
-            'name' => 'required|string|max:120',
-            'category' => 'required|string|max:60',
+            'name' => ['required', 'string', 'max:120', 'regex:/^[\x20-\x7E]+$/'],
+            'category' => ['required', 'string', 'max:60', 'regex:/^[\x20-\x7E]+$/'],
             'barcode' => 'nullable|string|max:80|unique:products,barcode,' . $product->id,
             'price_per_kg' => 'required|numeric|min:0',
             'stock_kg' => 'required|numeric|min:0',
             'minimum_stock_kg' => 'required|numeric|min:0',
         ]);
         $product->update($data);
-        return redirect()->route('products.index')->with('success', 'تم تعديل الصنف بنجاح');
+        return redirect()->route('products.index')->with('success', 'Product updated successfully.');
     }
 
     /**
@@ -80,6 +80,6 @@ class ProductController extends Controller
     public function destroy(Product $product)
     {
         $product->delete();
-        return back()->with('success', 'تم حذف الصنف');
+        return back()->with('success', 'Product deleted successfully.');
     }
 }

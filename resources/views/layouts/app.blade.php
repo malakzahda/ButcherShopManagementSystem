@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'نظام الجزارة')</title>
+    <title>@yield('title', 'Butcher Shop Management')</title>
     <style>
         :root{--navy:#18283a;--red:#bd2f32;--cream:#f6f1ea;--white:#fff;--green:#1f8a70;--line:#e7ddd2}
         *{box-sizing:border-box} body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--cream);color:#243342}
@@ -26,15 +26,16 @@
 <body>
 <div class="shell">
     <aside class="sidebar">
-        <div class="brand">جزارة <span>الحرمين</span></div>
+        <div class="brand">Al Haramin <span>Butcher Shop</span></div>
         <nav class="nav">
-            <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard')?'active':'' }}">لوحة التحكم</a>
-            <a href="{{ route('pos') }}" class="{{ request()->routeIs('pos')?'active':'' }}">نقطة البيع</a>
+            <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard')?'active':'' }}">Dashboard</a>
+            <a href="{{ route('catalog.index') }}" class="{{ request()->routeIs('catalog.*')?'active':'' }}">Product Catalog (API)</a>
+            <a href="{{ route('pos') }}" class="{{ request()->routeIs('pos')?'active':'' }}">Point of Sale</a>
             @if(auth()->user()?->role === 'manager')
-                <a href="{{ route('products.index') }}" class="{{ request()->routeIs('products.*')?'active':'' }}">إدارة الأصناف</a>
+                <a href="{{ route('products.index') }}" class="{{ request()->routeIs('products.*')?'active':'' }}">Manage Products</a>
             @endif
         </nav>
-        <form method="POST" action="{{ route('logout') }}" style="margin-top:28px">@csrf <button class="logout">تسجيل الخروج</button></form>
+        <form method="POST" action="{{ route('logout') }}" style="margin-top:28px">@csrf <button class="logout">Log Out</button></form>
     </aside>
     <main class="content">
         @if(session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif

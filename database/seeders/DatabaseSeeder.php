@@ -17,25 +17,25 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         User::factory()->create([
-            'name' => 'مدير المحل',
+            'name' => 'Shop Manager',
             'email' => 'manager@butcher.test',
             'password' => 'password',
             'role' => 'manager',
         ]);
 
         User::factory()->create([
-            'name' => 'عامل الكاشير',
+            'name' => 'Cashier',
             'email' => 'worker@butcher.test',
             'password' => 'password',
             'role' => 'worker',
         ]);
 
         Product::insert([
-            ['name' => 'لحم خروف طازج', 'category' => 'خروف', 'barcode' => '1001', 'price_per_kg' => 55, 'stock_kg' => 42, 'minimum_stock_kg' => 8, 'created_at' => now(), 'updated_at' => now()],
-            ['name' => 'لحم عجل طازج', 'category' => 'عجل', 'barcode' => '1002', 'price_per_kg' => 48, 'stock_kg' => 35, 'minimum_stock_kg' => 8, 'created_at' => now(), 'updated_at' => now()],
-            ['name' => 'دجاج طازج', 'category' => 'دجاج', 'barcode' => '1003', 'price_per_kg' => 12, 'stock_kg' => 28, 'minimum_stock_kg' => 5, 'created_at' => now(), 'updated_at' => now()],
-            ['name' => 'لحم مفروم', 'category' => 'مفروم', 'barcode' => '1004', 'price_per_kg' => 38, 'stock_kg' => 4, 'minimum_stock_kg' => 6, 'created_at' => now(), 'updated_at' => now()],
-            ['name' => 'سجق بلدي', 'category' => 'سجق', 'barcode' => '1005', 'price_per_kg' => 32, 'stock_kg' => 3, 'minimum_stock_kg' => 5, 'created_at' => now(), 'updated_at' => now()],
+            ['name' => 'Fresh Lamb', 'category' => 'Lamb', 'barcode' => '1001', 'price_per_kg' => 55, 'stock_kg' => 42, 'minimum_stock_kg' => 8, 'created_at' => now(), 'updated_at' => now()],
+            ['name' => 'Fresh Beef', 'category' => 'Beef', 'barcode' => '1002', 'price_per_kg' => 48, 'stock_kg' => 35, 'minimum_stock_kg' => 8, 'created_at' => now(), 'updated_at' => now()],
+            ['name' => 'Fresh Chicken', 'category' => 'Poultry', 'barcode' => '1003', 'price_per_kg' => 12, 'stock_kg' => 28, 'minimum_stock_kg' => 5, 'created_at' => now(), 'updated_at' => now()],
+            ['name' => 'Ground Beef', 'category' => 'Ground Meat', 'barcode' => '1004', 'price_per_kg' => 38, 'stock_kg' => 4, 'minimum_stock_kg' => 6, 'created_at' => now(), 'updated_at' => now()],
+            ['name' => 'Traditional Sausage', 'category' => 'Sausage', 'barcode' => '1005', 'price_per_kg' => 32, 'stock_kg' => 3, 'minimum_stock_kg' => 5, 'created_at' => now(), 'updated_at' => now()],
         ]);
     }
 }

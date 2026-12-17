@@ -41,7 +41,7 @@ class SaleController extends Controller
                 $weight = (float) $item['weight_kg'];
                 if ($weight > (float) $product->stock_kg) {
                     throw ValidationException::withMessages([
-                        'items' => "الكمية المطلوبة من {$product->name} أكبر من المخزون المتاح",
+                        'items' => "The requested quantity of {$product->name} exceeds the available stock.",
                     ]);
                 }
                 $subtotal = round($weight * (float) $product->price_per_kg, 2);
@@ -67,7 +67,7 @@ class SaleController extends Controller
             return $sale;
         });
 
-        return redirect()->route('sales.invoice', $sale)->with('success', 'تم حفظ الفاتورة');
+        return redirect()->route('sales.invoice', $sale)->with('success', 'Sale saved successfully.');
     }
 
     public function invoice(Sale $sale)

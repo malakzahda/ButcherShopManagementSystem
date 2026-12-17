@@ -24,7 +24,7 @@ class AuthController extends Controller
             return redirect()->route('dashboard');
         }
 
-        return back()->withErrors(['email' => 'بيانات الدخول غير صحيحة']);
+        return back()->withErrors(['email' => 'The email or password is incorrect.']);
     }
 
     public function logout(Request $request)
